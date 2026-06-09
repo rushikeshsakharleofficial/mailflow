@@ -12,6 +12,7 @@
 	import { openCompose } from '$lib/stores/ui';
 	import type { Email } from '$lib/types';
 	import toast from 'svelte-french-toast';
+	import { isAuthenticated } from '$lib/stores/auth';
 
 	$: folder = $page.params.folder;
 
@@ -28,7 +29,7 @@
 		}
 	}
 
-	$: loadEmails(folder);
+	$: if ($isAuthenticated) loadEmails(folder);
 
 	// Select from URL query
 	$: {

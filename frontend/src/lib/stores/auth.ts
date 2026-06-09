@@ -30,8 +30,7 @@ export function clearSession() {
 
 export function loadStoredToken(): string | null {
 	if (typeof localStorage === 'undefined') return null;
-	// Support both old key ('access_token') and new key ('mf_token') for backwards compat
-	return localStorage.getItem(ACCESS_TOKEN_KEY) ?? localStorage.getItem('access_token');
+	return localStorage.getItem(ACCESS_TOKEN_KEY);
 }
 
 export function loadStoredRefreshToken(): string | null {
